@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Llama 3 Summarizer</title>
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+      border: none;
+      background: #007bff;
+      color: white;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #output {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 5px;
+      min-height: 80px;
+    }
+
+    #loading {
+      display: none;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🧠 Llama 3 AI Summarizer</h1>
+
+<textarea id="input" placeholder="Paste your article here..."></textarea>
+
+<br>
+<button onclick="summarize()">Summarize</button>
+
+<p id="loading">⏳ Generating summary...</p>
+
+<h2>Summary:</h2>
+<div id="output"></div>
+
+<script>
+async function summarize() {
+  const text = document.getElementById("input").value;
+  const output = document.getElementById("output");
+  const loading = document.getElementById("loading");
+
+  if (!text.trim()) {
+    alert("Please enter some text.");
+    return;
+  }
+
+  loading.style.display = "block";
+  output.innerText = "";
+
+  const res = await fetch("/summarize", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ text })
+  });
+
+  const data = await res.json();
+
+  loading.style.display = "none";
+  output.innerText = data.summary;
+}
+</script>
+
+</body>
+</html>
