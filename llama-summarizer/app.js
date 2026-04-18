@@ -1,3 +1,5 @@
+// This js file was created for test locally
+
 import OpenAI from "openai";
 import readline from "readline-sync";
 
